@@ -13,3 +13,6 @@ Thumbs.db
 
 logs/
 *.log
+
+*.db-shm
+*.db-wal
