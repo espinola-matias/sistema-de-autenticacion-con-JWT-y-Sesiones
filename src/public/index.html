@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>PassPort — Registro & Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --b:#111827; --g:#10b981; --r:#ef4444; --bg:#f9fafb; --bd:#e5e7eb; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); margin: 24px; color:#111; }
+    h1 { margin: 0 0 12px; color: var(--b); }
+    .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    section { background:#fff; border:1px solid var(--bd); border-radius:12px; padding:16px; }
+    section h2 { margin:0 0 8px; font-size:16px; color: var(--b); }
+    label { display:block; font-size:13px; margin-top:8px; color:#374151; }
+    input { width:100%; padding:10px; border:1px solid var(--bd); border-radius:8px; font-size:14px; }
+    button { margin-top:10px; padding:10px 14px; border-radius:8px; border:1px solid var(--bd); background:#fff; cursor:pointer; }
+    button.primary { background: var(--b); color:#fff; border-color: transparent; }
+    button.danger { background: var(--r); color:#fff; border-color: transparent; }
+    .hidden { display:none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid var(--bd); padding: 8px; text-align: left; font-size: 14px; }
+    #mensaje { margin-top:16px; padding:12px; background:#fff; border:1px solid var(--bd); border-radius:12px; }
+  </style>
+</head>
+<body>
+  <h1>PassPort — Registro & Login</h1>
+
+  <div class="grid" style="margin-top:16px">
+    <!-- Registro -->
+    <section>
+      <h2>Registro</h2>
+      <label>Correo</label>
+      <input id="regCorreo" type="email" placeholder="persona@ejemplo.com" />
+      <label>Contraseña</label>
+      <input id="regClave" type="password" placeholder="Mínimo 8 caracteres" />
+      <button id="btnRegistrar" class="primary">Crear cuenta</button>
+    </section>
+
+    <!-- Login -->
+    <section>
+      <h2>Login</h2>
+      <label>Correo</label>
+      <input id="loginCorreo" type="email" placeholder="persona@ejemplo.com" />
+      <label>Contraseña</label>
+      <input id="loginClave" type="password" placeholder="ClaveSegura123" />
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <button id="btnLoginSesion" class="primary">Iniciar sesión</button>
+        <button id="btnCerrarSesion" class="danger">Cerrar sesión</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mensajes y (si es admin) lista de usuarios -->
+  <section id="mensaje"></section>
+
+  <section id="adminPanel" class="hidden">
+    <h2>Usuarios registrados</h2>
+    <table id="tbUsers">
+      <thead><tr><th>ID</th><th>Correo</th><th>Rol</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
